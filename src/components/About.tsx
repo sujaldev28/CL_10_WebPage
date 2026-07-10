@@ -30,7 +30,7 @@ export default function About() {
             <div className="relative overflow-hidden rounded-2xl shadow-xl z-10 aspect-[4/3] sm:aspect-square">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/cow2.jpg"
+                src="/images/gallery_cow.png"
                 alt="गीर गाय गौशाला"
                 className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
@@ -63,8 +63,8 @@ export default function About() {
               <div className="h-1.5 w-20 bg-accent-saffron rounded-full"></div>
             </div>
 
-            <div className="space-y-6 text-earth-brown leading-relaxed font-hindi text-base sm:text-lg">
-              <p className="font-semibold text-primary-emerald text-lg sm:text-xl">
+            <div className="space-y-6 text-earth-brown leading-relaxed font-hindi text-base sm:text-lg text-justify max-w-2xl">
+              <p className="font-semibold text-primary-emerald text-lg sm:text-xl text-left">
                 {t("aboutWelcome")}
               </p>
               <p>
@@ -76,7 +76,7 @@ export default function About() {
             </div>
 
             {/* Core Mission Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 items-stretch">
               {[
                 {
                   title: t("aboutCard1Title"),
@@ -108,7 +108,7 @@ export default function About() {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-cream-dark/50 hover:bg-cream-dark transition-all duration-300 p-5 rounded-xl border border-earth-brown/5 flex flex-col items-center text-center group"
+                  className="bg-cream-dark/50 hover:bg-cream-dark transition-all duration-300 p-5 rounded-xl border border-earth-brown/5 flex flex-col items-center text-center group h-full justify-between"
                 >
                   <div className="mb-3 transform group-hover:scale-110 transition-transform duration-300">
                     {item.icon}
@@ -116,7 +116,7 @@ export default function About() {
                   <h3 className="font-display font-semibold text-primary-green text-lg mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-earth-light leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-earth-light leading-relaxed font-sans mt-auto">
                     {item.desc}
                   </p>
                 </div>

@@ -81,7 +81,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/10 hover:bg-accent-saffron hover:text-white p-2.5 rounded-full text-cream-light transition-all duration-300 transform hover:-translate-y-1 shadow-sm cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-accent-saffron hover:text-white flex items-center justify-center text-cream-light transition-all duration-300 transform hover:-translate-y-1 shadow-sm cursor-pointer"
                   aria-label={social.name}
                 >
                   {social.icon}
