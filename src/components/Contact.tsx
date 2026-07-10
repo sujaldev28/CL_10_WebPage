@@ -38,10 +38,10 @@ export default function Contact() {
         </div>
 
         {/* Split Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Contact Details Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8 bg-cream-light p-8 sm:p-10 rounded-3xl border border-earth-brown/5 shadow-md">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-8 bg-cream-light p-8 sm:p-10 rounded-3xl border border-earth-brown/5 shadow-md">
             <div className="space-y-6">
               <h3 className="text-2xl font-display font-bold text-primary-green">
                 {t("heroHeading")}
@@ -151,7 +151,7 @@ export default function Contact() {
           </div>
 
           {/* Interactive Map Column */}
-          <div className="lg:col-span-7 relative h-[400px] lg:h-auto rounded-3xl overflow-hidden shadow-md border border-earth-brown/5 group">
+          <div className="lg:col-span-5 relative w-full h-[400px] sm:h-[450px] lg:h-[520px] rounded-3xl overflow-hidden shadow-md border border-earth-brown/5 group">
             {/* Google Map Iframe */}
             <iframe
               src={mapEmbedUrl}

@@ -22,7 +22,7 @@ export default function Hero() {
   }, [images.length]);
 
   return (
-    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden bg-earth-brown">
+    <section id="home" className="relative min-h-screen py-32 flex items-center justify-center overflow-hidden bg-earth-brown">
       {/* Background Image Slideshow */}
       {images.map((image, idx) => (
         <div
