@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Product {
   id: number;
@@ -13,51 +14,63 @@ interface Product {
 }
 
 export default function Products() {
+  const { t } = useLanguage();
+
   const products: Product[] = [
     {
       id: 1,
-      name: "गीर गाय का A2 बिलोना घी",
+      name: t("productGheeName"),
       engName: "Pure Gir Cow A2 Bilona Ghee",
-      description: "पारंपरिक वैदिक बिलोना (मंथन) विधि से मिट्टी के बर्तन में पकाया गया अत्यंत पौष्टिक, दानेदार और सुगंधित घी।",
+      description: t("productGheeDesc"),
       image: "/images/cow3.jpg",
-      badge: "सर्वाधिक लोकप्रिय",
-      whatsappMessage: "नमस्ते, मुझे 'गीर गाय का A2 बिलोना घी' ऑर्डर करना है। कृपया विवरण साझा करें।",
+      badge: t("productBadgePopular"),
+      whatsappMessage: t("navProducts") === "Products" 
+        ? "Hello, I would like to order 'Gir Cow A2 Bilona Ghee'. Please share the details."
+        : "नमस्ते, मुझे 'गीर गाय का A2 बिलोना घी' ऑर्डर करना है। कृपया विवरण साझा करें।",
     },
     {
       id: 2,
-      name: "ताज़ा गीर गाय का दूध",
+      name: t("productMilkName"),
       engName: "Fresh Gir Cow A2 Milk",
-      description: "गायों को स्वच्छ वातावरण में पाला जाता है। प्रोटीन, कैल्शियम और प्राकृतिक मिठास से भरपूर शुद्ध ताज़ा A2 दूध।",
+      description: t("productMilkDesc"),
       image: "/images/cow4.jpg",
-      badge: "ताजा दैनिक",
-      whatsappMessage: "नमस्ते, मुझे 'ताज़ा गीर गाय का दूध' ऑर्डर करना है। कृपया डिलीवरी की जानकारी दें।",
+      badge: t("productBadgeDaily"),
+      whatsappMessage: t("navProducts") === "Products"
+        ? "Hello, I would like to order 'Fresh Gir Cow A2 Milk'. Please share delivery information."
+        : "नमस्ते, मुझे 'ताज़ा गीर गाय का दूध' ऑर्डर करना है। कृपया डिलीवरी की जानकारी दें।",
     },
     {
       id: 3,
-      name: "ठंडी छाछ",
+      name: t("productButtermilkName"),
       engName: "Refreshing Chilled Buttermilk",
-      description: "गर्मियों का प्राकृतिक उपहार। ताज़ा दही से मथी हुई, जीरा और मसालों के मेल से बनी सुपाच्य ठंडी छाछ।",
+      description: t("productButtermilkDesc"),
       image: "/images/cow5.jpg",
-      badge: "प्राकृतिक सुपाच्य",
-      whatsappMessage: "नमस्ते, मुझे 'ठंडी छाछ' ऑर्डर करनी है। कृपया जानकारी भेजें।",
+      badge: t("productBadgeDigest"),
+      whatsappMessage: t("navProducts") === "Products"
+        ? "Hello, I would like to order 'Chilled Buttermilk'. Please share details."
+        : "नमस्ते, मुझे 'ठंडी छाछ' ऑर्डर करनी है। कृपया जानकारी भेजें।",
     },
     {
       id: 4,
-      name: "ताज़ा दही",
+      name: t("productCurdName"),
       engName: "Creamy Fresh Curd",
-      description: "गीर गाय के शुद्ध दूध से जमाया गया गाढ़ा, मलाईदार और प्रोबायोटिक्स से भरपूर पाचन के लिए उत्तम ताज़ा दही।",
+      description: t("productCurdDesc"),
       image: "/images/cow1.jpg",
-      badge: "गुणवत्ता प्रमाणित",
-      whatsappMessage: "नमस्ते, मुझे 'ताज़ा दही' ऑर्डर करना है। कृपया विवरण भेजें।",
+      badge: t("productBadgeQuality"),
+      whatsappMessage: t("navProducts") === "Products"
+        ? "Hello, I would like to order 'Fresh Curd'. Please share details."
+        : "नमस्ते, मुझे 'ताज़ा दही' ऑर्डर करना है। कृपया विवरण भेजें।",
     },
     {
       id: 5,
-      name: "देसी शहद",
+      name: t("productHoneyName"),
       engName: "Pure Raw Desi Honey",
-      description: "गौशाला के प्राकृतिक और स्वच्छ परिवेश के पास स्थित फूलों से तैयार पूर्णतः प्राकृतिक, बिना किसी मिलावट का शुद्ध शहद।",
+      description: t("productHoneyDesc"),
       image: "/images/cow2.jpg",
-      badge: "100% प्राकृतिक",
-      whatsappMessage: "नमस्ते, मुझे 'देसी शहद' ऑर्डर करना है। कृपया मूल्य और मात्रा बताएं।",
+      badge: t("productBadgeNatural"),
+      whatsappMessage: t("navProducts") === "Products"
+        ? "Hello, I would like to order 'Desi Raw Honey'. Please share price and quantity details."
+        : "नमस्ते, मुझे 'देसी शहद' ऑर्डर करना है। कृपया मूल्य और मात्रा बताएं।",
     },
   ];
 
@@ -68,14 +81,14 @@ export default function Products() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-accent-saffron font-sans font-bold text-sm tracking-widest uppercase block">
-            सीधे गौशाला से
+            {t("productsSub")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary-green">
-            हमारे सर्वोत्तम A2 उत्पाद
+            {t("productsTitle")}
           </h2>
           <div className="h-1.5 w-20 bg-accent-saffron rounded-full mx-auto"></div>
           <p className="text-earth-light font-hindi max-w-2xl mx-auto text-base sm:text-lg">
-            गायों की पूर्ण सेवा और पारंपरिक तरीकों का उपयोग कर तैयार किए गए हमारे सात्विक उत्पाद, जो आपकी सेहत का ध्यान रखते हैं।
+            {t("productsDesc")}
           </p>
         </div>
 
@@ -137,7 +150,7 @@ export default function Products() {
                       >
                         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
                       </svg>
-                      WhatsApp ऑर्डर करें
+                      {t("productOrderBtn")}
                     </a>
                   </div>
                 </div>

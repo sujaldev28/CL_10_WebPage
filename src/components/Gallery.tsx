@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface GalleryImage {
   src: string;
@@ -10,41 +11,43 @@ interface GalleryImage {
 }
 
 export default function Gallery() {
+  const { t } = useLanguage();
+
   const images: GalleryImage[] = [
     {
       src: "/images/gallery_ghee.png",
-      alt: "शुद्ध दानेदार गीर गाय का A2 बिलोना घी",
-      title: "A2 बिलोना घी",
+      alt: t("galleryPhoto1Alt"),
+      title: t("galleryPhoto1Title"),
       aspectClass: "aspect-[4/3]",
     },
     {
       src: "/images/gallery_milk.png",
-      alt: "कैल्शियम और पोषक तत्वों से भरपूर ताज़ा A2 दूध",
-      title: "ताज़ा A2 दूध",
+      alt: t("galleryPhoto2Alt"),
+      title: t("galleryPhoto2Title"),
       aspectClass: "aspect-[4/3]",
     },
     {
       src: "/images/gallery_bilona.png",
-      alt: "मिट्टी के बर्तन और लकड़ी के मंथन से घी बनाने की पारंपरिक विधि",
-      title: "पारंपरिक बिलोना मंथन",
+      alt: t("galleryPhoto3Alt"),
+      title: t("galleryPhoto3Title"),
       aspectClass: "aspect-[4/3]",
     },
     {
       src: "/images/gallery_cow.png",
-      alt: "गौशाला के हरे-भरे मैदानों में चरती हुई सुंदर गीर गाय",
-      title: "गीर गाय चराई",
+      alt: t("galleryPhoto4Alt"),
+      title: t("galleryPhoto4Title"),
       aspectClass: "aspect-[4/3]",
     },
     {
       src: "/images/gallery_honey.png",
-      alt: "जैविक और प्राकृतिक फूलों के रस से तैयार देसी शहद",
-      title: "देसी जंगली शहद",
+      alt: t("galleryPhoto5Alt"),
+      title: t("galleryPhoto5Title"),
       aspectClass: "aspect-[4/3]",
     },
     {
       src: "/images/gallery_curd.png",
-      alt: "मिट्टी के कुल्हड़ में जमाया गया गाढ़ा और मलाईदार सात्विक दही",
-      title: "ताज़ा मलाईदार दही",
+      alt: t("galleryPhoto6Alt"),
+      title: t("galleryPhoto6Title"),
       aspectClass: "aspect-[4/3]",
     },
   ];
@@ -87,14 +90,14 @@ export default function Gallery() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-accent-saffron font-sans font-bold text-sm tracking-widest uppercase block">
-            गौशाला की झलकियाँ
+            {t("gallerySub")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary-green">
-            फोटो गैलरी
+            {t("galleryTitle")}
           </h2>
           <div className="h-1.5 w-20 bg-accent-saffron rounded-full mx-auto"></div>
           <p className="text-earth-light font-hindi max-w-2xl mx-auto text-base sm:text-lg">
-            हमारी गौशाला के जीवंत चित्र, जहाँ गायों को एक प्राकृतिक, तनावमुक्त और वात्सल्यपूर्ण माहौल में रखा जाता है।
+            {t("galleryDesc")}
           </p>
         </div>
 
@@ -121,7 +124,7 @@ export default function Gallery() {
               {/* Text Hover Content */}
               <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-6 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-400 ease-out z-10">
                 <p className="text-xs text-accent-saffron font-sans font-bold tracking-wider uppercase mb-1">
-                  गौकृपा झलक
+                  {t("galleryTag")}
                 </p>
                 <h3 className="text-white text-lg sm:text-xl font-display font-bold">
                   {image.title}
@@ -143,8 +146,8 @@ export default function Gallery() {
           {/* Close Button */}
           <button
             onClick={handleClose}
-            className="absolute top-6 right-6 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-2.5 rounded-full z-55 transition-colors focus:outline-none"
-            aria-label="Close lightbox"
+            className="absolute top-6 right-6 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-2.5 rounded-full z-55 transition-colors focus:outline-none cursor-pointer"
+            aria-label={t("galleryLightboxClose")}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -154,8 +157,8 @@ export default function Gallery() {
           {/* Previous Arrow Button */}
           <button
             onClick={handlePrev}
-            className="absolute left-4 sm:left-8 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-3 rounded-full z-55 transition-colors focus:outline-none"
-            aria-label="Previous image"
+            className="absolute left-4 sm:left-8 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-3 rounded-full z-55 transition-colors focus:outline-none cursor-pointer"
+            aria-label={t("galleryLightboxPrev")}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -184,8 +187,8 @@ export default function Gallery() {
           {/* Next Arrow Button */}
           <button
             onClick={handleNext}
-            className="absolute right-4 sm:right-8 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-3 rounded-full z-55 transition-colors focus:outline-none"
-            aria-label="Next image"
+            className="absolute right-4 sm:right-8 text-white hover:text-accent-saffron bg-white/10 hover:bg-white/20 p-3 rounded-full z-55 transition-colors focus:outline-none cursor-pointer"
+            aria-label={t("galleryLightboxNext")}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />

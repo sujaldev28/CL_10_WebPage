@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,13 +19,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const { language, setLanguage, t } = useLanguage();
+
   const navLinks = [
-    { name: "मुख्य", href: "#home" },
-    { name: "हमारे बारे में", href: "#about" },
-    { name: "उत्पाद", href: "#products" },
-    { name: "विशेषताएँ", href: "#features" },
-    { name: "गैलरी", href: "#gallery" },
-    { name: "संपर्क", href: "#contact" },
+    { name: t("navHome"), href: "#home" },
+    { name: t("navAbout"), href: "#about" },
+    { name: t("navProducts"), href: "#products" },
+    { name: t("navFeatures"), href: "#features" },
+    { name: t("navGallery"), href: "#gallery" },
+    { name: t("navContact"), href: "#contact" },
   ];
 
   return (
@@ -47,15 +50,14 @@ export default function Navbar() {
             />
             <div className="flex flex-col">
               <span className="text-xl md:text-2xl font-display font-bold text-primary-green tracking-wide leading-none">
-                जय एकलिंग
+                {t("brandName")}
               </span>
               <span className="text-[10px] text-accent-saffron font-sans font-bold tracking-wider uppercase mt-0.5">
-                गिर गौकृपा केंद्र
+                {t("brandSub")}
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <a
@@ -66,6 +68,18 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
+            
+            {/* Language Toggle Button */}
+            <button
+              onClick={() => setLanguage(language === "hi" ? "en" : "hi")}
+              className="bg-cream-dark hover:bg-cream-light text-primary-green border border-primary-green/20 hover:border-primary-green font-semibold px-4 py-2 rounded-full shadow-sm text-sm transition-all duration-300 flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg className="w-4 h-4 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2m0 0l-3-3m3 3l3-3M12 21a9 9 0 110-18 9 9 0 010 18z" />
+              </svg>
+              {language === "hi" ? "English" : "हिंदी"}
+            </button>
+
             <a
               href="https://wa.me/917014508339"
               target="_blank"
@@ -79,7 +93,7 @@ export default function Navbar() {
               >
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
               </svg>
-              ऑर्डर करें
+              {t("navProducts") === "Products" ? "Order Now" : "ऑर्डर करें"}
             </a>
           </div>
 
@@ -139,7 +153,7 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between mb-8 border-b border-earth-brown/10 pb-4">
           <span className="text-xl font-display font-bold text-primary-green">
-            जय एकलिंग
+            {t("brandName")}
           </span>
           <button
             onClick={() => setIsOpen(false)}
@@ -174,6 +188,21 @@ export default function Navbar() {
               {link.name}
             </a>
           ))}
+          
+          {/* Mobile Language Toggle */}
+          <button
+            onClick={() => {
+              setLanguage(language === "hi" ? "en" : "hi");
+              setIsOpen(false);
+            }}
+            className="bg-cream-dark hover:bg-cream-light text-primary-green border border-primary-green/20 text-center font-semibold py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 mt-4 cursor-pointer"
+          >
+            <svg className="w-4 h-4 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2m0 0l-3-3m3 3l3-3M12 21a9 9 0 110-18 9 9 0 010 18z" />
+            </svg>
+            {language === "hi" ? "English Mode" : "हिंदी मोड"}
+          </button>
+
           <a
             href="https://wa.me/917014508339"
             target="_blank"
@@ -188,7 +217,7 @@ export default function Navbar() {
             >
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
             </svg>
-            WhatsApp पर ऑर्डर करें
+            {t("navProducts") === "Products" ? "Order on WhatsApp" : "WhatsApp पर ऑर्डर करें"}
           </a>
         </div>
       </div>

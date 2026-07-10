@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="py-24 bg-cream-light relative overflow-hidden">
       {/* Decorative leaf SVGs in background */}
@@ -42,8 +45,8 @@ export default function About() {
                 </svg>
               </div>
               <div>
-                <p className="text-xs text-earth-light font-sans font-medium">गौसेवा सर्वोपरि</p>
-                <p className="text-sm font-semibold text-primary-green font-sans">प्राकृतिक एवं सात्विक</p>
+                <p className="text-xs text-earth-light font-sans font-medium">{t("aboutBadge")}</p>
+                <p className="text-sm font-semibold text-primary-green font-sans">{t("aboutBadgeSub")}</p>
               </div>
             </div>
           </div>
@@ -52,23 +55,23 @@ export default function About() {
           <div className="lg:col-span-7 space-y-8 mt-6 lg:mt-0 lg:pl-6">
             <div className="space-y-4">
               <span className="text-accent-saffron font-sans font-bold text-sm tracking-widest uppercase block">
-                हमारा उद्देश्य
+                {t("aboutSub")}
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary-green leading-tight">
-                हमारे बारे में
+                {t("aboutTitle")}
               </h2>
               <div className="h-1.5 w-20 bg-accent-saffron rounded-full"></div>
             </div>
 
             <div className="space-y-6 text-earth-brown leading-relaxed font-hindi text-base sm:text-lg">
               <p className="font-semibold text-primary-emerald text-lg sm:text-xl">
-                जय एकलिंग गिर गौकृपा केंद्र में आपका स्वागत है।
+                {t("aboutWelcome")}
               </p>
               <p>
-                हम गीर गाय के शुद्ध एवं प्राकृतिक उत्पाद उपलब्ध कराते हैं। हमारा उद्देश्य हर परिवार तक शुद्ध, पौष्टिक और भरोसेमंद डेयरी उत्पाद पहुँचाना है। 
+                {t("aboutP1")}
               </p>
               <p>
-                गुणवत्ता, स्वच्छता और ग्राहक संतुष्टि हमारी पहली प्राथमिकता है। हम गायों के खान-पान, स्वास्थ्य and दूध दुहने की पूरी प्रक्रिया में स्वच्छता के कड़े मानकों का पालन करते हैं।
+                {t("aboutP2")}
               </p>
             </div>
 
@@ -76,8 +79,8 @@ export default function About() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
               {[
                 {
-                  title: "१००% शुद्धता",
-                  desc: "कोई मिलावट नहीं, पूर्ण प्राकृतिक रूप से तैयार",
+                  title: t("aboutCard1Title"),
+                  desc: t("aboutCard1Desc"),
                   icon: (
                     <svg className="w-8 h-8 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
@@ -85,8 +88,8 @@ export default function About() {
                   ),
                 },
                 {
-                  title: "परम स्वच्छता",
-                  desc: "सुरक्षित पैकिंग व स्वच्छ वितरण प्रक्रिया",
+                  title: t("aboutCard2Title"),
+                  desc: t("aboutCard2Desc"),
                   icon: (
                     <svg className="w-8 h-8 text-primary-green" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -94,8 +97,8 @@ export default function About() {
                   ),
                 },
                 {
-                  title: "सीधे गौशाला से",
-                  desc: "ताज़े उत्पाद सीधे आपके द्वार पर उपलब्ध",
+                  title: t("aboutCard3Title"),
+                  desc: t("aboutCard3Desc"),
                   icon: (
                     <svg className="w-8 h-8 text-accent-saffron" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />

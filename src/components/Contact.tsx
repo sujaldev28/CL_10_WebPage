@@ -1,15 +1,22 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Contact() {
-  const address = "गणपति फर्टिलाइजर के पास, सिंहपुर–कपासन, चित्तौड़गढ़ रोड, राजस्थान";
+  const { t } = useLanguage();
+
+  const address = t("contactAddressText");
   const whatsappNumber = "+91 70145 08339";
   const email = "Jaieklinggoukripakendra@gmail.com";
   
   const mapEmbedUrl = "https://maps.google.com/maps?q=" + encodeURIComponent("Ganpati Fertilizers, Singhpur-Kapasan, Chittorgarh Road, Rajasthan, India") + "&t=&z=14&ie=UTF8&iwloc=&output=embed";
   const mapDirectionsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ganpati Fertilizers near Singhpur Kapasan Chittorgarh Road Rajasthan");
-  const waLink = "https://wa.me/917014508339?text=" + encodeURIComponent("नमस्ते, मैं आपकी वेबसाइट से संपर्क कर रहा हूँ। मुझे आपके उत्पादों के संबंध में पूछताछ करनी है।");
+  const waLink = "https://wa.me/917014508339?text=" + encodeURIComponent(
+    t("navProducts") === "Products"
+      ? "Hello, I am contacting you from the website. I want to inquire about your products."
+      : "नमस्ते, मैं आपकी वेबसाइट से संपर्क कर रहा हूँ। मुझे आपके उत्पादों के संबंध में पूछताछ करनी है।"
+  );
   const emailLink = `mailto:${email}?subject=Inquiry%20from%20Website`;
 
   return (
@@ -19,14 +26,14 @@ export default function Contact() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-accent-saffron font-sans font-bold text-sm tracking-widest uppercase block">
-            संपर्क सूत्र
+            {t("contactSub")}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary-green">
-            हमसे संपर्क करें
+            {t("contactTitle")}
           </h2>
           <div className="h-1.5 w-20 bg-accent-saffron rounded-full mx-auto"></div>
           <p className="text-earth-light font-hindi max-w-2xl mx-auto text-base sm:text-lg">
-            हमारे ताज़ा A2 डेयरी उत्पादों को प्राप्त करने अथवा गौशाला भ्रमण हेतु किसी भी समय बेझिझक हमसे संपर्क करें।
+            {t("contactDesc")}
           </p>
         </div>
 
@@ -37,10 +44,10 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8 bg-cream-light p-8 sm:p-10 rounded-3xl border border-earth-brown/5 shadow-md">
             <div className="space-y-6">
               <h3 className="text-2xl font-display font-bold text-primary-green">
-                जय एकलिंग गिर गौकृपा केंद्र
+                {t("heroHeading")}
               </h3>
               <p className="text-sm sm:text-base text-earth-light leading-relaxed font-hindi">
-                हम आपके और आपके परिवार के स्वास्थ्य को सुदृढ़ बनाने के लिए प्रतिबद्ध हैं। तुरंत ऑर्डर करने या जानकारी के लिए नीचे दिए गए माध्यमों से जुड़ें।
+                {t("contactIntro")}
               </p>
 
               <hr className="border-earth-brown/10" />
@@ -57,7 +64,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-earth-brown">गौशाला का पता</h4>
+                    <h4 className="font-display font-semibold text-earth-brown">{t("contactAddressTitle")}</h4>
                     <p className="text-sm text-earth-light leading-relaxed font-hindi mt-1">
                       {address}
                     </p>
@@ -72,7 +79,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-earth-brown">WhatsApp नंबर</h4>
+                    <h4 className="font-display font-semibold text-earth-brown">{t("contactPhoneTitle")}</h4>
                     <a
                       href={waLink}
                       target="_blank"
@@ -92,7 +99,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-earth-brown">ईमेल पता</h4>
+                    <h4 className="font-display font-semibold text-earth-brown">{t("contactEmailTitle")}</h4>
                     <a
                       href={emailLink}
                       className="text-sm text-primary-green hover:text-primary-light font-sans font-semibold block mt-1 hover:underline break-all"
@@ -111,33 +118,33 @@ export default function Contact() {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-primary-green hover:bg-primary-light text-white text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200"
+                className="bg-primary-green hover:bg-primary-light text-white text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
                 </svg>
-                WhatsApp चैट
+                {t("contactBtnChat")}
               </a>
               <a
                 href={emailLink}
-                className="bg-white hover:bg-cream-dark text-earth-brown border border-earth-brown/15 text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200"
+                className="bg-white hover:bg-cream-dark text-earth-brown border border-earth-brown/15 text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
               >
                 <svg className="w-4 h-4 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                ईमेल भेजें
+                {t("contactBtnEmail")}
               </a>
               <a
                 href={mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sm:col-span-2 bg-accent-saffron hover:bg-saffron-dark text-white text-center font-semibold py-3.5 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
+                className="sm:col-span-2 bg-accent-saffron hover:bg-saffron-dark text-white text-center font-semibold py-3.5 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 <svg className="w-4 h-4 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                गूगल मैप्स पर देखें (दिशा-निर्देश)
+                {t("contactBtnMap")}
               </a>
             </div>
 
@@ -152,20 +159,20 @@ export default function Contact() {
               allowFullScreen={true}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="गौशाला का नक्शा"
+              title={t("contactMapTitle")}
             />
             
             {/* Floating Quick Navigation Trigger */}
             <div className="absolute bottom-4 right-4 bg-white/95 shadow-lg rounded-xl p-3 max-w-[200px] border border-earth-brown/5 backdrop-blur-md pointer-events-none group-hover:pointer-events-auto">
-              <p className="text-xs text-earth-brown font-display font-bold">जय एकलिंग गौशाला</p>
-              <p className="text-[10px] text-earth-light font-hindi leading-snug mt-1">गणपति फर्टिलाइजर के पास</p>
+              <p className="text-xs text-earth-brown font-display font-bold">{t("contactMapSubtitle")}</p>
+              <p className="text-[10px] text-earth-light font-hindi leading-snug mt-1">{t("contactMapDetails")}</p>
               <a
                 href={mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] text-primary-green hover:text-primary-light font-sans font-bold flex items-center gap-1 mt-2 hover:underline cursor-pointer"
+                className="text-[11px] text-primary-green hover:text-primary-light font-sans font-bold flex items-center gap-1 mt-2 hover:underline cursor-pointer pointer-events-auto"
               >
-                दिशा निर्देश प्राप्त करें &rarr;
+                {t("contactMapGetDirections")} &rarr;
               </a>
             </div>
           </div>

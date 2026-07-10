@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit, Rozha_One, Martel } from "next/font/google";
+import { Poppins, Rozha_One, Martel } from "next/font/google";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
+const poppins = Poppins({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin", "devanagari"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -94,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="hi"
-      className={`${outfit.variable} ${rozhaOne.variable} ${martel.variable} h-full scroll-smooth`}
+      className={`${poppins.variable} ${rozhaOne.variable} ${martel.variable} h-full scroll-smooth`}
     >
       <head>
         <script
@@ -103,7 +105,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-cream-light text-earth-brown antialiased selection:bg-primary-green/20 selection:text-primary-green">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
