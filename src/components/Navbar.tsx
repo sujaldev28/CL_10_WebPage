@@ -1,0 +1,189 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: "मुख्य", href: "#home" },
+    { name: "हमारे बारे में", href: "#about" },
+    { name: "उत्पाद", href: "#products" },
+    { name: "विशेषताएँ", href: "#features" },
+    { name: "गैलरी", href: "#gallery" },
+    { name: "संपर्क", href: "#contact" },
+  ];
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "glass-nav py-3 shadow-md"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          {/* Logo Brand */}
+          <a href="#home" className="flex items-center space-x-2 group">
+            <span className="text-2xl md:text-3xl font-display font-bold text-primary-green tracking-wide drop-shadow-sm group-hover:text-primary-light transition-colors">
+              जय एकलिंग
+            </span>
+            <span className="hidden sm:inline-block text-xs bg-accent-saffron text-white px-2 py-0.5 rounded-full font-sans font-semibold tracking-wider uppercase">
+              गिर गौकृपा
+            </span>
+          </a>
+
+          {/* Desktop Nav Links */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-earth-brown hover:text-primary-green font-medium transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary-green after:transition-all hover:after:w-full font-sans"
+              >
+                {link.name}
+              </a>
+            ))}
+            <a
+              href="https://wa.me/917014508339"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary-green hover:bg-primary-light text-white font-semibold px-5 py-2 rounded-full shadow-md hover:shadow-lg transition-all duration-200 text-sm flex items-center gap-2 hover:-translate-y-0.5"
+            >
+              <svg
+                className="w-4 h-4 fill-current"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
+              </svg>
+              ऑर्डर करें
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-earth-brown hover:text-primary-green focus:outline-none p-2 rounded-lg hover:bg-cream-dark/50 transition-colors"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? (
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
+                </svg>
+              ) : (
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  ></path>
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Overlay */}
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-black/30 md:hidden transition-opacity duration-300" onClick={() => setIsOpen(false)} />
+      )}
+
+      {/* Mobile Drawer Menu */}
+      <div
+        className={`fixed top-0 right-0 bottom-0 z-50 w-72 max-w-sm bg-cream-light border-l border-earth-brown/10 shadow-2xl p-6 md:hidden transition-transform duration-300 ease-in-out transform ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between mb-8 border-b border-earth-brown/10 pb-4">
+          <span className="text-xl font-display font-bold text-primary-green">
+            जय एकलिंग
+          </span>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="text-earth-brown hover:text-primary-green p-1.5 rounded-lg hover:bg-cream-dark/50"
+            aria-label="Close menu"
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex flex-col space-y-4">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="text-earth-brown hover:text-primary-green font-medium text-lg py-2 transition-colors duration-200 font-sans border-b border-earth-brown/5"
+            >
+              {link.name}
+            </a>
+          ))}
+          <a
+            href="https://wa.me/917014508339"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="bg-primary-green hover:bg-primary-light text-white text-center font-semibold py-3 rounded-xl shadow-md transition-all duration-200 mt-6 flex items-center justify-center gap-2"
+          >
+            <svg
+              className="w-5 h-5 fill-current"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
+            </svg>
+            WhatsApp पर ऑर्डर करें
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
