@@ -50,7 +50,12 @@ export default function Contact() {
                 
                 {/* Address */}
                 <div className="flex gap-4">
-                  <span className="text-2xl mt-1">📍</span>
+                  <div className="flex-shrink-0 w-10 h-10 bg-accent-saffron/10 text-accent-saffron rounded-lg flex items-center justify-center">
+                    <svg className="w-5 h-5 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
                   <div>
                     <h4 className="font-display font-semibold text-earth-brown">गौशाला का पता</h4>
                     <p className="text-sm text-earth-light leading-relaxed font-hindi mt-1">
@@ -61,7 +66,11 @@ export default function Contact() {
 
                 {/* WhatsApp */}
                 <div className="flex gap-4">
-                  <span className="text-2xl mt-1">📲</span>
+                  <div className="flex-shrink-0 w-10 h-10 bg-primary-green/10 text-primary-green rounded-lg flex items-center justify-center">
+                    <svg className="w-5 h-5 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
                   <div>
                     <h4 className="font-display font-semibold text-earth-brown">WhatsApp नंबर</h4>
                     <a
@@ -77,7 +86,11 @@ export default function Contact() {
 
                 {/* Email */}
                 <div className="flex gap-4">
-                  <span className="text-2xl mt-1">📧</span>
+                  <div className="flex-shrink-0 w-10 h-10 bg-primary-green/10 text-primary-green rounded-lg flex items-center justify-center">
+                    <svg className="w-5 h-5 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
                   <div>
                     <h4 className="font-display font-semibold text-earth-brown">ईमेल पता</h4>
                     <a
@@ -100,13 +113,19 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="bg-primary-green hover:bg-primary-light text-white text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200"
               >
-                📲 WhatsApp चैट
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
+                </svg>
+                WhatsApp चैट
               </a>
               <a
                 href={emailLink}
                 className="bg-white hover:bg-cream-dark text-earth-brown border border-earth-brown/15 text-center font-semibold py-3 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200"
               >
-                📧 ईमेल भेजें
+                <svg className="w-4 h-4 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                ईमेल भेजें
               </a>
               <a
                 href={mapDirectionsUrl}
@@ -114,7 +133,11 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="sm:col-span-2 bg-accent-saffron hover:bg-saffron-dark text-white text-center font-semibold py-3.5 px-4 rounded-xl shadow text-sm flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
               >
-                📍 गूगल मैप्स पर देखें (दिशा-निर्देश)
+                <svg className="w-4 h-4 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                गूगल मैप्स पर देखें (दिशा-निर्देश)
               </a>
             </div>
 

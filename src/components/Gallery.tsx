@@ -12,34 +12,40 @@ interface GalleryImage {
 export default function Gallery() {
   const images: GalleryImage[] = [
     {
-      src: "/images/cow1.jpg",
-      alt: "गीर गाय गौशाला परिसर",
-      title: "गौमाता का प्राकृतिक निवास",
-      aspectClass: "md:col-span-2 md:row-span-2 aspect-[4/3] md:aspect-auto",
+      src: "/images/gallery_ghee.png",
+      alt: "शुद्ध दानेदार गीर गाय का A2 बिलोना घी",
+      title: "A2 बिलोना घी",
+      aspectClass: "aspect-[4/3]",
     },
     {
-      src: "/images/cow2.jpg",
-      alt: "गीर गाय की देखरेख",
-      title: "स्नेह और सेवा भाव",
-      aspectClass: "aspect-square",
+      src: "/images/gallery_milk.png",
+      alt: "कैल्शियम और पोषक तत्वों से भरपूर ताज़ा A2 दूध",
+      title: "ताज़ा A2 दूध",
+      aspectClass: "aspect-[4/3]",
     },
     {
-      src: "/images/cow3.jpg",
-      alt: "शुद्ध गीर नस्ल की गाय",
-      title: "प्राकृतिक गीर नस्ल",
-      aspectClass: "aspect-square",
+      src: "/images/gallery_bilona.png",
+      alt: "मिट्टी के बर्तन और लकड़ी के मंथन से घी बनाने की पारंपरिक विधि",
+      title: "पारंपरिक बिलोना मंथन",
+      aspectClass: "aspect-[4/3]",
     },
     {
-      src: "/images/cow4.jpg",
-      alt: "गौशाला में हरी घास चरती गायें",
-      title: "सात्विक आहार व चराई",
-      aspectClass: "aspect-square",
+      src: "/images/gallery_cow.png",
+      alt: "गौशाला के हरे-भरे मैदानों में चरती हुई सुंदर गीर गाय",
+      title: "गीर गाय चराई",
+      aspectClass: "aspect-[4/3]",
     },
     {
-      src: "/images/cow5.jpg",
-      alt: "गीर गाय का बछड़ा",
-      title: "गौवंश संरक्षण",
-      aspectClass: "md:col-span-2 aspect-[16/9] md:aspect-auto",
+      src: "/images/gallery_honey.png",
+      alt: "जैविक और प्राकृतिक फूलों के रस से तैयार देसी शहद",
+      title: "देसी जंगली शहद",
+      aspectClass: "aspect-[4/3]",
+    },
+    {
+      src: "/images/gallery_curd.png",
+      alt: "मिट्टी के कुल्हड़ में जमाया गया गाढ़ा और मलाईदार सात्विक दही",
+      title: "ताज़ा मलाईदार दही",
+      aspectClass: "aspect-[4/3]",
     },
   ];
 
@@ -92,8 +98,8 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Asymmetric Grid Gallery */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px] md:auto-rows-[300px]">
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {images.map((image, idx) => (
             <div
               key={idx}

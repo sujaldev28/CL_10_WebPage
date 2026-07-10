@@ -38,13 +38,21 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo Brand */}
-          <a href="#home" className="flex items-center space-x-2 group">
-            <span className="text-2xl md:text-3xl font-display font-bold text-primary-green tracking-wide drop-shadow-sm group-hover:text-primary-light transition-colors">
-              जय एकलिंग
-            </span>
-            <span className="hidden sm:inline-block text-xs bg-accent-saffron text-white px-2 py-0.5 rounded-full font-sans font-semibold tracking-wider uppercase">
-              गिर गौकृपा
-            </span>
+          <a href="#home" className="flex items-center space-x-3 group">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-brand.png"
+              alt="जय एकलिंग लोगो"
+              className="w-10 h-10 object-contain rounded-full border border-accent-saffron/30 shadow-sm transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="flex flex-col">
+              <span className="text-xl md:text-2xl font-display font-bold text-primary-green tracking-wide leading-none">
+                जय एकलिंग
+              </span>
+              <span className="text-[10px] text-accent-saffron font-sans font-bold tracking-wider uppercase mt-0.5">
+                गिर गौकृपा केंद्र
+              </span>
+            </div>
           </a>
 
           {/* Desktop Nav Links */}

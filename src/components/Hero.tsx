@@ -57,6 +57,16 @@ export default function Hero() {
           </span>
         </div>
 
+        {/* Brand Logo Emblem */}
+        <div className="flex justify-center mb-6 animate-float">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-brand.png"
+            alt="जय एकलिंग गिर गौकृपा केंद्र लोगो"
+            className="w-32 h-32 md:w-40 md:h-40 object-contain rounded-full border-2 border-accent-saffron shadow-xl bg-white/5 backdrop-blur-sm"
+          />
+        </div>
+
         {/* Heading */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-white mb-6 drop-shadow-md leading-tight">
           जय एकलिंग गिर गौकृपा केंद्र
@@ -69,21 +79,30 @@ export default function Hero() {
 
         {/* Highlight Badges */}
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-12">
-          {[
-            { text: "100% शुद्ध", icon: "🌱" },
-            { text: "प्राकृतिक", icon: "🌿" },
-            { text: "पारंपरिक बिलोना विधि", icon: "🧈" },
-          ].map((badge, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20 px-4 py-2 rounded-full shadow-sm"
-            >
-              <span className="text-lg">{badge.icon}</span>
-              <span className="text-white text-sm sm:text-base font-sans font-medium">
-                {badge.text}
-              </span>
-            </div>
-          ))}
+          {/* Badge 1: 100% शुद्ध */}
+          <div className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20 px-4 py-2 rounded-full shadow-sm">
+            <svg className="w-5 h-5 text-accent-saffron fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path fillRule="evenodd" d="M6.267 3.455a.75.75 0 00-.708-.522H3.5a.75.75 0 00-.75.75v16c0 .414.336.75.75.75h12.5a.75.75 0 00.75-.75v-16a.75.75 0 00-.75-.75h-2.059a.75.75 0 00-.707.522L12.015 5.5h-4.03L6.267 3.455z" clipRule="evenodd" />
+              <path d="M6.25 10a.75.75 0 000 1.5h7.5a.75.75 0 000-1.5h-7.5zM6.25 13a.75.75 0 000 1.5h7.5a.75.75 0 000-1.5h-7.5zM9 7a1 1 0 11-2 0 1 1 0 012 0z" />
+            </svg>
+            <span className="text-white text-sm sm:text-base font-sans font-medium">100% शुद्ध</span>
+          </div>
+
+          {/* Badge 2: प्राकृतिक */}
+          <div className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20 px-4 py-2 rounded-full shadow-sm">
+            <svg className="w-5 h-5 text-primary-light fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L7.33 18C12 18 19 15 21 8C22 4.5 20.5 2 20.5 2C20.5 2 18 3 17 8M12.03 14.71C9.64 14.47 7.77 13.23 7.77 13.23C7.77 13.23 9.42 11.71 11.81 11.95C14.2 12.19 16.07 13.43 16.07 13.43C16.07 13.43 14.42 14.95 12.03 14.71Z" />
+            </svg>
+            <span className="text-white text-sm sm:text-base font-sans font-medium">प्राकृतिक</span>
+          </div>
+
+          {/* Badge 3: पारंपरिक बिलोना विधि */}
+          <div className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/20 px-4 py-2 rounded-full shadow-sm">
+            <svg className="w-5 h-5 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span className="text-white text-sm sm:text-base font-sans font-medium">पारंपरिक बिलोना विधि</span>
+          </div>
         </div>
 
         {/* Action Buttons */}
@@ -101,21 +120,28 @@ export default function Hero() {
             >
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.824-6.861C16.59 2.19 14.156.96 11.554.96c-5.448 0-9.873 4.372-9.877 9.734-.002 1.902.5 3.758 1.45 5.397L2.082 22l6.094-1.597-1.53 1.05z" />
             </svg>
-            📲 WhatsApp पर ऑर्डर करें
+            WhatsApp पर ऑर्डर करें
           </a>
 
           <a
             href="#contact"
             className="w-full sm:w-auto bg-accent-saffron hover:bg-saffron-dark text-white font-semibold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 hover:-translate-y-0.5"
           >
-            📍 लोकेशन देखें
+            <svg className="w-5 h-5 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            लोकेशन देखें
           </a>
 
           <a
             href="#about"
             className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold text-lg px-8 py-4 rounded-xl border border-white/30 hover:border-white/50 transition-all duration-200 flex items-center justify-center gap-2"
           >
-            🌿 हमारे बारे में
+            <svg className="w-5 h-5 fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            हमारे बारे में
           </a>
         </div>
       </div>

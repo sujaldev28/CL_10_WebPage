@@ -11,11 +11,51 @@ interface Testimonial {
 
 export default function CustomerTrust() {
   const trustIndicators = [
-    { title: "प्राकृतिक उत्पाद", desc: "बिना किसी मिलावट के शुद्ध और जैविक तरीके से निर्मित", icon: "🌱" },
-    { title: "रोज़ाना ताज़ा", desc: "प्रतिदिन सुबह-शाम ताज़ा दूध व डेयरी उत्पाद उपलब्ध", icon: "🥛" },
-    { title: "पारंपरिक बिलोना", desc: "हाथ से मथने की वैदिक बिलोना विधि से घी का निर्माण", icon: "🧈" },
-    { title: "स्वच्छ पैकेजिंग", desc: "कड़े सुरक्षा व स्वच्छता मानकों के साथ सुरक्षित पैकिंग", icon: "🛡️" },
-    { title: "सीधे गौशाला से", desc: "बीच में कोई बिचौलिया नहीं, सीधे हमारे खेत से आपके घर तक", icon: "🏡" },
+    {
+      title: "प्राकृतिक उत्पाद",
+      desc: "बिना किसी मिलावट के शुद्ध और जैविक तरीके से निर्मित",
+      icon: (
+        <svg className="w-6 h-6 text-primary-green fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L7.33 18C12 18 19 15 21 8C22 4.5 20.5 2 20.5 2C20.5 2 18 3 17 8M12.03 14.71C9.64 14.47 7.77 13.23 7.77 13.23C7.77 13.23 9.42 11.71 11.81 11.95C14.2 12.19 16.07 13.43 16.07 13.43C16.07 13.43 14.42 14.95 12.03 14.71Z" />
+        </svg>
+      ),
+    },
+    {
+      title: "रोज़ाना ताज़ा",
+      desc: "प्रतिदिन सुबह-शाम ताज़ा दूध व डेयरी उत्पाद उपलब्ध",
+      icon: (
+        <svg className="w-6 h-6 text-primary-green fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+    },
+    {
+      title: "पारंपरिक बिलोना",
+      desc: "हाथ से मथने की वैदिक बिलोना विधि से घी का निर्माण",
+      icon: (
+        <svg className="w-6 h-6 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      ),
+    },
+    {
+      title: "स्वच्छ पैकेजिंग",
+      desc: "कड़े सुरक्षा व स्वच्छता मानकों के साथ सुरक्षित पैकिंग",
+      icon: (
+        <svg className="w-6 h-6 text-primary-green fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
+    },
+    {
+      title: "सीधे गौशाला से",
+      desc: "बीच में कोई बिचौलिया नहीं, सीधे हमारे खेत से आपके घर तक",
+      icon: (
+        <svg className="w-6 h-6 text-accent-saffron fill-none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      ),
+    },
   ];
 
   const testimonials: Testimonial[] = [
