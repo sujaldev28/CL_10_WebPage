@@ -10,7 +10,7 @@ export default function CTA() {
       {/* Background Image with Cover */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 scale-105"
-        style={{ backgroundImage: `url('/images/cow1.jpg')` }}
+        style={{ backgroundImage: `url('/images/hero_bg3.png')` }}
       />
 
       {/* Deep Forest Gradient Overlay */}

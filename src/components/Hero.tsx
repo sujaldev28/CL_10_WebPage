@@ -4,11 +4,9 @@ import React, { useState, useEffect } from "react";
 
 export default function Hero() {
   const images = [
-    "/images/cow1.jpg",
-    "/images/cow2.jpg",
-    "/images/cow3.jpg",
-    "/images/cow4.jpg",
-    "/images/cow5.jpg",
+    "/images/hero_bg1.png",
+    "/images/hero_bg2.png",
+    "/images/hero_bg3.png",
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
